@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NAVISANI — Гигиенические туалетные сиденья с автоматической сменой плёнки</title>
+  <meta name="description" content="Расширенная презентация сидений NAVISANI: принцип работы, преимущества, модели, спецификации, кейсы и калькулятор экономики." />
+  <style>
+    :root {
+      --bg: #0b1220;
+      --card: #11192a;
+      --muted: #9fb0d0;
+      --text: #eaf1ff;
+      --accent: #5ac8fa;
+      --ring: rgba(90,200,250,.35);
+      --ok: #2ecc71;
+      --warn: #f1c40f;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+      color: var(--text); background: radial-gradient(1200px 800px at 85% -10%, #233252 0%, #0b1220 40%) fixed #0b1220;
+      line-height: 1.55; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    header {
+      position: relative; padding: 56px 20px 36px; overflow: hidden;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+    h1 { font-size: clamp(28px, 4.2vw, 48px); margin: 0 0 8px; letter-spacing: .2px; }
+    .lead { color: var(--muted); font-size: clamp(14px, 1.7vw, 18px); max-width: 900px; }
+    .tagline { display: inline-block; margin: 14px 0 0; padding: 6px 12px; border-radius: 999px; background: rgba(90,200,250,.12); color: var(--accent); border: 1px solid var(--ring); }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 28px 0 0; }
+    .card { background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); border: 1px solid rgba(255,255,255,.08); border-radius: 18px; padding: 18px; backdrop-filter: blur(6px); box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+    .card h3 { margin: 0 0 8px; font-size: 18px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .hero {
+      display: grid; grid-template-columns: 1.1fr .9fr; gap: 24px; align-items: center; margin-top: 28px;
+    }
+    .hero img { width: 100%; border-radius: 18px; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 20px 40px rgba(0,0,0,.35); }
+    @media (max-width: 900px){ .hero { grid-template-columns: 1fr; } }
+
+    section { padding: 42px 0; border-bottom: 1px solid rgba(255,255,255,.06); }
+    section h2 { margin: 0 0 16px; font-size: clamp(22px, 3vw, 32px); }
+    .muted { color: var(--muted); }
+
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .feature { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); border-radius: 18px; padding: 16px; }
+
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .gallery a { position: relative; display: block; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,.08); }
+    .gallery img { width: 100%; height: 200px; object-fit: cover; display: block; transition: transform .35s ease; }
+    .gallery a:hover img { transform: scale(1.04); }
+
+    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+
+    .specs { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .specs th, .specs td { padding: 10px 12px; border-bottom: 1px dashed rgba(255,255,255,.12); vertical-align: top; }
+    .specs th { text-align: left; color: var(--muted); font-weight: 600; width: 280px; }
+
+    .cta { display: grid; grid-template-columns: 1.2fr .8fr; gap: 18px; align-items: center; }
+    .cta .panel { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); border-radius: 18px; padding: 18px; }
+    .cta strong { color: var(--accent); }
+    @media (max-width: 900px){ .cta { grid-template-columns: 1fr; } }
+
+    /* Lightbox */
+    dialog#lightbox { width: min(96vw, 1100px); border: none; padding: 0; border-radius: 18px; overflow: hidden; background: #0a0f1c; }
+    dialog::backdrop { background: rgba(0,0,0,.7); backdrop-filter: blur(2px); }
+    .lightbox-head { display:flex; justify-content: space-between; align-items:center; padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .lightbox-body { padding: 0; }
+    .lightbox-body img { width: 100%; height: auto; display:block; }
+    .x { all: unset; cursor: pointer; padding: 6px 10px; border: 1px solid rgba(255,255,255,.12); border-radius: 10px; }
+
+    /* Calculator */
+    .calc { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    .calc input { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.04); color: var(--text); }
+    .note { font-size: 12px; color: var(--muted); }
+    .kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 12px; margin-top: 12px; }
+    .kpi .tile { background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.03)); border: 1px solid rgba(255,255,255,.09); border-radius: 16px; padding: 14px; }
+    .kpi h4 { margin: 0 0 6px; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <span class="tagline">Профессиональная гигиена для общественных санузлов</span>
+      <h1>NAVISANI — автоматические сиденья с одноразовой плёнкой</h1>
+      <p class="lead">Система с микроконтроллером меняет санитарную плёнку ровно на один оборот и разрезает использованный участок. Каждому гостю — новая, чистая поверхность. Идеально для ресторанов, ТРЦ, аэропортов, школ, больниц и офисных центров.</p>
+      <div class="hero">
+        <img src="https://www.navisani.com/uploads/12985/page/auto-sensor-toilet-seats-sanitary-ware-clean92577.jpg" alt="NAVISANI — сиденье с автоматической сменой плёнки, вид на унитаз" />
+        <div class="cards">
+          <div class="card">
+            <h3>100% одноразовая поверхность</h3>
+            <p>Использованная плёнка автоматически срезается встроенным ножом — повторное применение исключено.</p>
+          </div>
+          <div class="card">
+            <h3>Кнопка или бесконтактно</h3>
+            <p>Активация стальной кнопкой (˃200 000 нажатий) или инфракрасным сенсором 6–12 см.</p>
+          </div>
+          <div class="card">
+            <h3>Питание 2‑в‑1</h3>
+            <p>Сеть 100–240 V или аккумулятор 6–7,5 V. Один заряд — до 20–30 дней (модель зависит от версии).</p>
+          </div>
+          <div class="card">
+            <h3>Экономия времени</h3>
+            <p>Меньше расхода бумаги и уборок, выше оборачиваемость кабин.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <h2>Как это работает</h2>
+      <div class="grid2">
+        <p class="muted">В корпусе сиденья установлен микрокомпьютер и привод плёнки HDPE пищевого класса. При активации плёнка перематывается ровно на один полный круг, а использованный участок разрезается скрытым резаком. На индикаторе/дисплее (в зависимости от модели) отображается статус, уровень батареи и остаток ресурса рулона. Доступны исполнения с «малым» рулоном (≈60–65 использований) и «большим» рулоном (≈130–135 использований) — выбор по трафику объекта.</p>
+        <img src="https://www.navisani.com/uploads/202512985/auto-sensor-toilet-seats-sanitary-ware-clean12ffd83f-5753-4768-9916-75302c056cdd.jpg" alt="HDPE плёнка, одноразовое использование — схема NAVISANI" style="width:100%;border-radius:16px;border:1px solid rgba(255,255,255,.08);"/>
+      </div>
+    </section>
+
+    <section>
+      <h2>Фотогалерея</h2>
+      <p class="muted">Нажмите на фото, чтобы открыть в крупном размере.</p>
+      <div class="gallery" id="gallery">
+        <a href="https://www.navisani.com/uploads/12985/page/anti-bacteria-intelligent-toilet-seat4a9e8.jpg" data-title="NS200C3 — антибактериальное сиденье, сенсор">
+          <img src="https://www.navisani.com/uploads/12985/page/anti-bacteria-intelligent-toilet-seat4a9e8.jpg" alt="NS200C3 — антибактериальное сиденье, сенсор"/>
+        </a>
+        <a href="https://www.navisani.com/uploads/12985/e3c35.jpg" data-title="Компактный корпус NAVISANI">
+          <img src="https://www.navisani.com/uploads/12985/e3c35.jpg" alt="Компактный корпус NAVISANI"/>
+        </a>
+        <a href="https://www.navisani.com/uploads/12985/page/auto-sensor-toilet-seats-sanitary-ware-clean92577.jpg" data-title="Автосмена плёнки — один оборот">
+          <img src="https://www.navisani.com/uploads/12985/page/auto-sensor-toilet-seats-sanitary-ware-clean92577.jpg" alt="Автосмена плёнки — один оборот"/>
+        </a>
+        <a href="https://www.navisani.com/uploads/202512985/auto-sensor-toilet-seats-sanitary-ware-clean8fb956ed-ebaa-41d5-a852-f41f5fa9591f.jpg" data-title="Активация сенсором или кнопкой">
+          <img src="https://www.navisani.com/uploads/202512985/auto-sensor-toilet-seats-sanitary-ware-clean8fb956ed-ebaa-41d5-a852-f41f5fa9591f.jpg" alt="Активация сенсором или кнопкой"/>
+        </a>
+        <a href="https://www.navisani.com/uploads/202512985/auto-sensor-toilet-seats-sanitary-ware-cleanf80186bc-41f5-4c9a-a806-01156bedca63.jpg" data-title="Питание: сеть или аккумулятор">
+          <img src="https://www.navisani.com/uploads/202512985/auto-sensor-toilet-seats-sanitary-ware-cleanf80186bc-41f5-4c9a-a806-01156bedca63.jpg" alt="Питание: сеть или аккумулятор"/>
+        </a>
+        <a href="https://www.navisani.com/uploads/202112985/auto-sensor-toilet-seats-sanitary-ware-clean31136533077.jpg" data-title="Демонстрация механизма">
+          <img src="https://www.navisani.com/uploads/202112985/auto-sensor-toilet-seats-sanitary-ware-clean31136533077.jpg" alt="Демонстрация механизма"/>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Ключевые преимущества</h2>
+      <div class="features">
+        <div class="feature"><strong>Гигиена по умолчанию</strong><br><span class="muted">Каждый гость получает новый участок плёнки HDPE. Риск перекрёстного загрязнения резко снижается.</span></div>
+        <div class="feature"><strong>Бесконтактно</strong><br><span class="muted">ИЧ‑сенсор 6–12 см или защищённая кнопка из нержавеющей стали.</span></div>
+        <div class="feature"><strong>Двойное питание</strong><br><span class="muted">Сеть 100–240 V и/или АКБ 6–7,5 V. Удобно для объектов без розетки у чаши.</span></div>
+        <div class="feature"><strong>Пожаро‑ и влагозащита</strong><br><span class="muted">Антифламминг‑пластик, антикоррозионные металлокомпоненты, влагозащищённая кнопка.</span></div>
+        <div class="feature"><strong>Удобный сервис</strong><br><span class="muted">Малый рулон ≈60–65 применений, большой рулон ≈130–135. Красная метка вовремя подскажет замену.</span></div>
+        <div class="feature"><strong>Экономика</strong><br><span class="muted">Меньше расходных материалов и времени уборки по сравнению с бумажными чехлами/дезсалфетками.</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Линейка и рекомендации по трафику</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>NS100C1 — <small>малый рулон</small></h3>
+          <p class="muted">60–65 применений/рулон. Подходит для кабин с низким/средним трафиком (кафе на 30–70 посадок, небольшой офис).</p>
+        </div>
+        <div class="card">
+          <h3>NS200C3 — <small>интеллектуальная/антибактериальная</small></h3>
+          <p class="muted">Большой рулон 130–135 применений, активация сенсором/кнопкой, АКБ 6 V с зарядом на ~10–20 дней. Оптимально для ресторанов, ТРЦ, клиник.</p>
+        </div>
+        <div class="card">
+          <h3>NS221C1 — <small>цифровой дисплей</small></h3>
+          <p class="muted">Показывает оставшийся ресурс плёнки и заряд батареи. Актуально для объектов с регламентным обслуживанием.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Ключевые спецификации</h2>
+      <div class="grid2">
+        <table class="specs">
+          <tr><th>Материал сиденья</th><td>ABS (перерабатываемый)</td></tr>
+          <tr><th>Материал плёнки</th><td>HDPE пищевого класса; расход: 60–65 или 130–135 применений на рулон (по модели)</td></tr>
+          <tr><th>Способы запуска</th><td>Кнопка из нержавеющей стали / инфракрасный сенсор 6–12 см</td></tr>
+          <tr><th>Питание</th><td>Сеть AC 100–240 V (адаптер DC 6–7,5 V) и/или АКБ 6 V</td></tr>
+          <tr><th>Защита</th><td>Интеллектуальные защиты: перегрузка, неверная установка плёнки, интервал перезапуска ~6 с, индикация низкого заряда</td></tr>
+          <tr><th>Установка</th><td>Межосевое расстояние креплений 130–200 мм; длина чаши 450–490 мм (по центрам)</td></tr>
+          <tr><th>Цвет</th><td>Белый (стандарт)</td></tr>
+        </table>
+        <img src="https://www.navisani.com/uploads/202512985/auto-sensor-toilet-seats-sanitary-ware-clean8fb956ed-ebaa-41d5-a852-f41f5fa9591f.jpg" alt="Панель активации и сенсор NAVISANI" style="width:100%;border-radius:16px;border:1px solid rgba(255,255,255,.08);"/>
+      </div>
+      <p class="note">Примечание: точные параметры и комплектация зависят от выбранной модели (NS100/200/221/320 и т. д.).</p>
+    </section>
+
+    <section>
+      <h2>Калькулятор экономики</h2>
+      <p class="muted">Оцените ориентировочную стоимость одного использования и потребность в рулонах при вашем трафике.</p>
+      <div class="calc">
+        <label>Гостей в день <input id="c_traffic" type="number" value="120" min="1"></label>
+        <label>Дней в месяц <input id="c_days" type="number" value="30" min="1" max="31"></label>
+        <label>Использований на рулон <input id="c_perroll" type="number" value="130" min="1"></label>
+        <label>Цена рулона, kzt <input id="c_rollprice" type="number" value="450" min="1"></label>
+      </div>
+      <div class="kpi">
+        <div class="tile"><h4>Расход рулонов/мес</h4><div id="k_rolls" class="muted">—</div></div>
+        <div class="tile"><h4>Стоимость/посадку</h4><div id="k_cpp" class="muted">—</div></div>
+        <div class="tile"><h4>Итого в месяц</h4><div id="k_total" class="muted">—</div></div>
+      </div>
+      <p class="note">Рассчёт ориентировочный, не учитывает стоимость электроэнергии и трудозатраты; цены на плёнку — пример.</p>
+    </section>
+
+    <section class="cta">
+      <div class="panel">
+        <h2>Готовы внедрять?</h2>
+        <p class="muted">Подберём модель под трафик, сделаем пилот, обучим персонал и дадим регламент на обслуживание (замена рулонов, заряд АКБ, чек‑лист гигиены).</p>
+        <ul>
+          <li>Пилот на 1–2 кабинках</li>
+          <li>Сервисный комплект: запасные рулоны, АКБ, адаптер</li>
+          <li>Инструкции по монтажу (5 шагов) и обучающие материалы</li>
+        </ul>
+      </div>
+      <img src="https://www.navisani.com/uploads/202512985/auto-sensor-toilet-seats-sanitary-ware-cleanf80186bc-41f5-4c9a-a806-01156bedca63.jpg" alt="Двойное питание NAVISANI" style="width:100%;border-radius:16px;border:1px solid rgba(255,255,255,.08);"/>
+    </section>
+
+    <section>
+      <h2>FAQ — частые вопросы</h2>
+      <details class="card"><summary><strong>Что делать, если рядом с унитазом нет розетки?</strong></summary><p class="muted">Использовать питание от аккумулятора 6 V; одного заряда достаточно примерно на 20–30 дней (зависит от модели и трафика). Зарядка — 4–6 часов.</p></details>
+      <details class="card"><summary><strong>Сколько применений у плёнки?</strong></summary><p class="muted">В зависимости от модели: ~60–65 (малый рулон) или ~130–135 (большой рулон). Красная метка подскажет о необходимости замены.</p></details>
+      <details class="card"><summary><strong>Подходит ли NAVISANI к моей чаше?</strong></summary><p class="muted">Подходит к 90% унитазов с межосевым расстоянием 130–200 мм и длиной 450–490 мм. Перед заказом рекомендуем замерить.</p></details>
+      <details class="card"><summary><strong>Не опасно ли резать плёнку внутри сиденья?</strong></summary><p class="muted">Нож закрыт кожухом и не доступен пользователю. Система имеет защиту от перегрузки и ошибок подачи плёнки.</p></details>
+    </section>
+
+    <section>
+      <h2>Контакты</h2>
+      <p class="muted">Производитель: ENES company (бренд NAVISANI). Мы поможем со спецификацией под ваш объект, просчётом экономики и поставкой.</p>
+    </section>
+  </main>
+
+  <dialog id="lightbox">
+    <div class="lightbox-head">
+      <div id="lbTitle" class="muted"></div>
+      <button class="x" onclick="document.getElementById('lightbox').close()">Закрыть</button>
+    </div>
+    <div class="lightbox-body"><img id="lbImg" alt="NAVISANI"></div>
+  </dialog>
+
+  <script>
+    // Lightbox
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbTitle = document.getElementById('lbTitle');
+    document.getElementById('gallery').addEventListener('click', (e) => {
+      const a = e.target.closest('a');
+      if(!a) return;
+      e.preventDefault();
+      lbImg.src = a.getAttribute('href');
+      lbTitle.textContent = a.dataset.title || '';
+      lb.showModal();
+    });
+
+    // Calculator
+    function fmt(n){
+      return n.toLocaleString('ru-RU', {maximumFractionDigits: 2});
+    }
+    function calc(){
+      const traffic = +document.getElementById('c_traffic').value || 0;
+      const days = +document.getElementById('c_days').value || 0;
+      const per = +document.getElementById('c_perroll').value || 1;
+      const price = +document.getElementById('c_rollprice').value || 0;
+      const uses = traffic * days;
+      const rolls = uses / per;
+      const total = rolls * price;
+      const cpp = uses ? total / uses : 0;
+      document.getElementById('k_rolls').textContent = fmt(rolls) + ' рул./мес';
+      document.getElementById('k_total').textContent = fmt(total) + ' kzt/мес';
+      document.getElementById('k_cpp').textContent = fmt(cpp) + ' kzt за использование';
+    }
+    ['c_traffic','c_days','c_perroll','c_rollprice'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calc);
+    });
+    calc();
+  </script>
+</body>
+</html>

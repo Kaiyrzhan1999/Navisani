@@ -68,11 +68,11 @@
     @media (max-width: 900px){ .cta { grid-template-columns: 1fr; } }
 
     /* Lightbox */
-    dialog#lightbox { width: min(96vw, 1100px); border: none; padding: 0; border-radius: 18px; overflow: hidden; background: #0a0f1c; }
+    dialog#lightbox { width: min(96vw, 590px); border: none; padding: 0; border-radius: 18px; overflow: hidden; background: #0a0f1c; }
     dialog::backdrop { background: rgba(0,0,0,.7); backdrop-filter: blur(2px); }
     .lightbox-head { display:flex; justify-content: space-between; align-items:center; padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,.08); }
     .lightbox-body { padding: 0; }
-    .lightbox-body img { width: 100%; height: auto; display:block; }
+    .lightbox-body img { max-width: 100%; max-height: 90vh; width: auto; height: auto; object-fit: contain; display: block; }
     .x { all: unset; cursor: pointer; padding: 6px 10px; border: 1px solid rgba(255,255,255,.12); border-radius: 10px; }
 
     /* Calculator */
@@ -242,30 +242,43 @@
   <dialog id="lightbox">
     <div class="lightbox-head">
       <div id="lbTitle" class="muted"></div>
-      <button class="x" onclick="document.getElementById('lightbox').close()">Закрыть</button>
+      <button class="x" onclick="lb.close()">Закрыть</button>
     </div>
     <div class="lightbox-body"><img id="lbImg" alt="NAVISANI"></div>
   </dialog>
 
   <script>
-    // Lightbox
     const lb = document.getElementById('lightbox');
     const lbImg = document.getElementById('lbImg');
     const lbTitle = document.getElementById('lbTitle');
+
     document.getElementById('gallery').addEventListener('click', (e) => {
       const a = e.target.closest('a');
-      if(!a) return;
+      if (!a) return;
       e.preventDefault();
       lbImg.src = a.getAttribute('href');
       lbTitle.textContent = a.dataset.title || '';
       lb.showModal();
     });
 
+    // Закрытие при клике вне картинки
+    lb.addEventListener('click', (e) => {
+      const rect = lbImg.getBoundingClientRect();
+      if (
+        e.clientX < rect.left ||
+        e.clientX > rect.right ||
+        e.clientY < rect.top ||
+        e.clientY > rect.bottom
+      ) {
+        lb.close();
+      }
+    });
+
     // Calculator
-    function fmt(n){
-      return n.toLocaleString('ru-RU', {maximumFractionDigits: 2});
+    function fmt(n) {
+      return n.toLocaleString('ru-RU', { maximumFractionDigits: 2 });
     }
-    function calc(){
+    function calc() {
       const traffic = +document.getElementById('c_traffic').value || 0;
       const days = +document.getElementById('c_days').value || 0;
       const per = +document.getElementById('c_perroll').value || 1;
@@ -278,7 +291,7 @@
       document.getElementById('k_total').textContent = fmt(total) + ' kzt/мес';
       document.getElementById('k_cpp').textContent = fmt(cpp) + ' kzt за использование';
     }
-    ['c_traffic','c_days','c_perroll','c_rollprice'].forEach(id => {
+    ['c_traffic', 'c_days', 'c_perroll', 'c_rollprice'].forEach(id => {
       document.getElementById(id).addEventListener('input', calc);
     });
     calc();
